@@ -16,7 +16,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-ADMIN_IDS = list(map(int, os.getenv("ADMIN_IDS", "").split(",")))
+ADMIN_IDS = [
+    int(x)
+    for x in os.getenv("ADMIN_IDS", "").replace(" ", "").split(",")
+    if x
+]
 API_URL = "https://vkrdownloader.xyz/server/"
 API_KEY = "vkrdownloader"
 
